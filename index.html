@@ -1,6 +1,6 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>English Quest – Louis</title>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>English Quest – Louis</title><meta name="claude:search" content="Application de révision d’anglais pour un élève de CE2, présentée comme une aventure. On choisit une mission par thème, on révise des cartes de vocabulaire avec traduction et prononciation, puis on fait des quiz, des exercices d’écriture et de conjugaison pour gagner des étoiles. Style cartes et boutons bleu marine, proche d’une appli de flashcards.">
 <style>
-body{margin:0;background:#edf3fa;color:#20314a;font:16px system-ui,-apple-system,sans-serif}header{background:#183153;color:white;text-align:center;padding:18px}main{max-width:850px;margin:auto;padding:14px}.panel{background:white;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 3px 14px #18315312}.hero{background:#315d91;color:white}.grid,.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}button,select,input{font:inherit;border:0;border-radius:10px;padding:11px}button{background:#183153;color:white;font-weight:700;margin:3px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-appearance:none;appearance:none}.alt{background:#e8eef8;color:#183153}.mission{background:#f4f7fb;color:#183153;text-align:left;border:2px solid #dce5f0}.mission.active{border-color:#315d91;background:#e3ecf8}.card{background:#fff7df;text-align:center;border-radius:14px;padding:28px 10px;margin:12px 0;cursor:pointer;-webkit-user-select:none;user-select:none}.word{font-size:2rem;font-weight:850}.translation{font-size:1.2rem;color:#65758a}.small{font-size:.9rem;color:#68758a}.bar{height:8px;background:#e8edf4;border-radius:8px}.bar span{display:block;height:8px;background:#55a77c;width:0;border-radius:8px}.answers button{background:#edf2fa;color:#183153}.good{background:#dff4e8!important}.bad{background:#ffe9e4!important}.hidden{display:none!important}input{border:1px solid #ccd7e7;width:90%;font-size:16px;box-sizing:border-box}button:disabled{opacity:.65}button:focus-visible{outline:3px solid #6a9fe6;outline-offset:2px}.tabs .on{background:#183153;color:white}
+body{margin:0;background:#edf3fa;color:#20314a;font:16px system-ui,-apple-system,sans-serif}header{background:#183153;color:white;text-align:center;padding:18px}main{max-width:850px;margin:auto;padding:14px}.panel{background:white;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 3px 14px #18315312}.hero{background:#315d91;color:white}.grid,.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}button,select,input{font:inherit;border:0;border-radius:10px;padding:11px}button{background:#183153;color:white;font-weight:700;margin:3px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-appearance:none;appearance:none}.alt{background:#e8eef8;color:#183153}.mission{background:#f4f7fb;color:#183153;text-align:left;border:2px solid #dce5f0}.mission.active{border-color:#315d91;background:#e3ecf8}.card{background:#fff7df;text-align:center;border-radius:14px;padding:28px 10px;margin:12px 0;cursor:pointer;-webkit-user-select:none;user-select:none}.word{font-size:2rem;font-weight:850}.translation{font-size:1.2rem;color:#65758a}.small{font-size:.9rem;color:#68758a}.bar{height:8px;background:#e8edf4;border-radius:8px}.bar span{display:block;height:8px;background:#55a77c;width:0;border-radius:8px}.answers button{background:#edf2fa;color:#183153}.good{background:#dff4e8!important}.bad{background:#ffe9e4!important}.hidden{display:none!important}input{border:1px solid #ccd7e7;width:90%;font-size:16px;box-sizing:border-box}button:disabled{opacity:.65}button:focus-visible{outline:3px solid #6a9fe6;outline-offset:2px}.tabs .on{background:#183153;color:white}#toast{position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:560px;margin:auto;background:#183153;color:white;padding:14px 16px;border-radius:14px;box-shadow:0 6px 24px #0004;font-weight:600;z-index:10}
 </style></head><body><header><b>⚔️ ENGLISH QUEST · LOUIS</b><div>Ton aventure d’anglais · Leçons surlignées en jaune</div></header><main>
 <section class="panel hero"><h1>En route, Louis ! 🗺️</h1><p>Découvre les mots, écoute-les, entraîne-toi et gagne des étoiles.</p>⭐ <b id="stars">0</b> étoiles · 🏆 <b id="known">0</b> cartes travaillées</section>
 <section class="panel">Accent audio : <select id="accent"><option value="en-GB">🇬🇧 Britannique</option><option value="en-US">🇺🇸 Américain</option></select> <button type="button" class="alt" id="testAudio">🔊 Tester</button><p class="small">La voix dépend des voix anglaises installées sur l’appareil.</p></section>
@@ -14,7 +14,7 @@ body{margin:0;background:#edf3fa;color:#20314a;font:16px system-ui,-apple-system
 <section class="panel"><h2>Défi : présente-toi ! 🗣️</h2><p class="small">Complète avec tes informations.</p><div id="intro"></div></section>
 <section class="panel"><h2>Mini-contrôle blanc 🏅</h2><button type="button" id="mockBtn">Afficher les questions et réponses</button><div id="mock"></div></section>
 <section class="panel"><h2>Ta progression</h2><p id="progress" class="small"></p><button type="button" class="alt" id="resetBtn">Réinitialiser la progression</button></section>
-<p class="small">La progression est enregistrée sur cet appareil.</p></main>
+<p class="small">La progression est enregistrée sur cet appareil.</p></main><div id="toast" class="hidden" role="status" aria-live="polite"></div>
 <script>
 window.addEventListener('error',function(e){console.error('English Quest error:',e.message,e.filename,e.lineno)});
 /* Contenu : uniquement ce qui est surligné en jaune dans les leçons 2 à 12 (CE2). */
@@ -66,18 +66,31 @@ function award(card,n){const k=keyOf(card);if(known.has(k))return 0;known.add(k)
 /* ---------- Audio ---------- */
 let voices=[];
 function loadVoices(){try{voices=window.speechSynthesis?speechSynthesis.getVoices():[]}catch(e){voices=[]}}
-if('speechSynthesis' in window){loadVoices();try{speechSynthesis.addEventListener('voiceschanged',loadVoices)}catch(e){speechSynthesis.onvoiceschanged=loadVoices}}
+try{if(window.speechSynthesis){loadVoices();if(speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',loadVoices);else speechSynthesis.onvoiceschanged=loadVoices}}catch(e){console.warn('Voix non chargées',e)}
 function spoken(t){return t.replace(/\b\d+(st|nd|rd|th)\s*–\s*/g,'').replace(/…/g,' ').replace(/\s*\/\s*/g,', ').replace(/\s+/g,' ').trim()}
+let toastTimer=null,speakTimer=null,lastUtt=null;
+function toast(msg){const el=$('toast');el.textContent=msg;el.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.add('hidden'),6000)}
 function say(t){
-  if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){alert('Audio non disponible sur cet appareil');return}
-  const lang=$('accent').value,s=window.speechSynthesis;
-  if(s.speaking||s.pending)s.cancel();
-  const u=new SpeechSynthesisUtterance(spoken(t));u.lang=lang;u.rate=.85;
-  if(!voices.length)loadVoices();
-  const norm=v=>(v.lang||'').replace('_','-').toLowerCase();
-  const v=voices.find(v=>norm(v)===lang.toLowerCase())||voices.find(v=>norm(v).startsWith('en'));
-  if(v)u.voice=v;
-  s.speak(u);
+  const s=window.speechSynthesis;
+  if(!s||typeof SpeechSynthesisUtterance==='undefined'){toast('🔇 La lecture audio n’est pas disponible dans ce navigateur. Ouvre l’application dans Safari.');return}
+  try{
+    clearTimeout(speakTimer);
+    if(s.speaking||s.pending)s.cancel();
+    if(s.paused)s.resume();
+    const lang=$('accent').value;
+    /* Pas de voix imposée : l'appareil choisit sa voix anglaise pour la langue demandée
+       (imposer une voix précise peut rendre la lecture muette sur iPhone/iPad). */
+    const u=new SpeechSynthesisUtterance(spoken(t));u.lang=lang;u.rate=.85;u.volume=1;
+    let started=false;
+    u.onstart=()=>{started=true;clearTimeout(speakTimer)};
+    u.onerror=e=>{clearTimeout(speakTimer);if(!started&&e&&e.error!=='interrupted'&&e.error!=='canceled')toast('🔇 La voix n’a pas pu parler ('+e.error+'). Réessaie dans un instant.')};
+    lastUtt=u;/* garde une référence : certains navigateurs abandonnent la lecture sinon */
+    s.speak(u);
+    speakTimer=setTimeout(()=>{if(!started&&!s.speaking){
+      if(!voices.length)loadVoices();
+      const hasEn=voices.some(v=>(v.lang||'').toLowerCase().replace('_','-').startsWith('en'));
+      toast(voices.length&&!hasEn?'🔇 Aucune voix anglaise trouvée sur cet appareil.':'🔇 Pas de son ? Monte le volume et vérifie que l’appareil n’est pas en mode silencieux, puis réessaie.')}},2500);
+  }catch(e){toast('🔇 Audio indisponible : '+e.message)}
 }
 
 /* ---------- Missions et cartes ---------- */
