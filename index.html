@@ -1,60 +1,168 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>English Quest – Louis</title>
 <style>
-body{margin:0;background:#edf3fa;color:#20314a;font:16px system-ui}header{background:#183153;color:white;text-align:center;padding:18px}main{max-width:850px;margin:auto;padding:14px}.panel{background:white;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 3px 14px #18315312}.hero{background:#315d91;color:white}.grid,.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}button,select,input{font:inherit;border:0;border-radius:10px;padding:11px}button{background:#183153;color:white;font-weight:700;margin:3px}.alt{background:#e8eef8;color:#183153}.mission{background:#f4f7fb;color:#183153;text-align:left;border:2px solid #dce5f0}.card{background:#fff7df;text-align:center;border-radius:14px;padding:28px 10px;margin:12px 0}.word{font-size:2rem;font-weight:850}.translation{font-size:1.2rem;color:#65758a}.small{font-size:.9rem;color:#68758a}.bar{height:8px;background:#e8edf4;border-radius:8px}.bar span{display:block;height:8px;background:#55a77c;width:0;border-radius:8px}.answers button{background:#edf2fa;color:#183153}.good{background:#dff4e8!important}.bad{background:#ffe9e4!important}.hidden{display:none!important}input{border:1px solid #ccd7e7;width:90%}button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:disabled{opacity:.65}button:focus-visible{outline:3px solid #6a9fe6;outline-offset:2px}
+body{margin:0;background:#edf3fa;color:#20314a;font:16px system-ui,-apple-system,sans-serif}header{background:#183153;color:white;text-align:center;padding:18px}main{max-width:850px;margin:auto;padding:14px}.panel{background:white;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 3px 14px #18315312}.hero{background:#315d91;color:white}.grid,.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}button,select,input{font:inherit;border:0;border-radius:10px;padding:11px}button{background:#183153;color:white;font-weight:700;margin:3px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-appearance:none;appearance:none}.alt{background:#e8eef8;color:#183153}.mission{background:#f4f7fb;color:#183153;text-align:left;border:2px solid #dce5f0}.mission.active{border-color:#315d91;background:#e3ecf8}.card{background:#fff7df;text-align:center;border-radius:14px;padding:28px 10px;margin:12px 0;cursor:pointer;-webkit-user-select:none;user-select:none}.word{font-size:2rem;font-weight:850}.translation{font-size:1.2rem;color:#65758a}.small{font-size:.9rem;color:#68758a}.bar{height:8px;background:#e8edf4;border-radius:8px}.bar span{display:block;height:8px;background:#55a77c;width:0;border-radius:8px}.answers button{background:#edf2fa;color:#183153}.good{background:#dff4e8!important}.bad{background:#ffe9e4!important}.hidden{display:none!important}input{border:1px solid #ccd7e7;width:90%;font-size:16px;box-sizing:border-box}button:disabled{opacity:.65}button:focus-visible{outline:3px solid #6a9fe6;outline-offset:2px}.tabs .on{background:#183153;color:white}
 </style></head><body><header><b>⚔️ ENGLISH QUEST · LOUIS</b><div>Ton aventure d’anglais · Leçons surlignées en jaune</div></header><main>
 <section class="panel hero"><h1>En route, Louis ! 🗺️</h1><p>Découvre les mots, écoute-les, entraîne-toi et gagne des étoiles.</p>⭐ <b id="stars">0</b> étoiles · 🏆 <b id="known">0</b> cartes travaillées</section>
-<section class="panel">Accent audio : <select id="accent"><option value="en-GB">🇬🇧 Britannique</option><option value="en-US">🇺🇸 Américain</option></select> <button class="alt" onclick="say('Hello Louis!')">🔊 Tester</button><p class="small">La voix dépend des voix anglaises installées sur l’appareil.</p></section>
+<section class="panel">Accent audio : <select id="accent"><option value="en-GB">🇬🇧 Britannique</option><option value="en-US">🇺🇸 Américain</option></select> <button type="button" class="alt" id="testAudio">🔊 Tester</button><p class="small">La voix dépend des voix anglaises installées sur l’appareil.</p></section>
 <h2>Choisis ta mission</h2><section id="missions" class="grid"></section>
-<section class="panel"><h2 id="title"></h2><div class="bar"><span id="bar"></span></div><div id="learn"><div class="card"><div class="word" id="word"></div><div class="translation" id="translation"></div><p class="small" id="counter"></p></div><button class="alt" onclick="say(cur()[0])">🔊 Écouter</button><button class="alt" onclick="toggle()">👁️ Traduction</button><button onclick="mark()">Je connais ✓</button><button class="alt" onclick="move(-1)">←</button><button class="alt" onclick="move(1)">→</button></div>
-<div id="quiz" class="hidden"><p id="question"></p><div id="answers" class="answers"></div><p id="feedback"></p><button id="next" class="hidden" onclick="newQuiz()">Question suivante →</button></div>
-<div id="write" class="hidden"><p id="writeq"></p><input id="typed" placeholder="Écris en anglais"><button onclick="checkWrite()">Vérifier</button><p id="writefb"></p><button id="nextw" class="hidden" onclick="newWrite()">Suivant →</button></div>
-<p><button class="alt" onclick="mode('learn')">📖 Découvrir</button><button class="alt" onclick="mode('quiz')">🎯 Quiz</button><button class="alt" onclick="mode('write')">✍️ Écrire</button></p></section>
-<section class="panel"><h2>Les verbes à conjuguer ✨</h2><select id="verb" onchange="verbQ()"><option value="be">TO BE – être</option><option value="have">TO HAVE – avoir</option><option value="do">TO DO – faire</option></select><p id="vq"></p><div id="va" class="answers"></div><p id="vf"></p><button class="alt" onclick="verbQ()">Nouvelle question</button></section>
+<section class="panel"><h2 id="title"></h2><div class="bar"><span id="bar"></span></div>
+<div id="learn"><div class="card" id="card"><div class="word" id="word"></div><div class="translation" id="translation"></div><p class="small" id="counter"></p></div><button type="button" class="alt" id="listen">🔊 Écouter</button><button type="button" class="alt" id="toggleBtn">👁️ Traduction</button><button type="button" id="markBtn">Je connais ✓</button><button type="button" class="alt" id="prev">←</button><button type="button" class="alt" id="next1">→</button></div>
+<div id="quiz" class="hidden"><p id="question"></p><button type="button" class="alt" id="quizListen">🔊 Écouter le mot anglais</button><div id="answers" class="answers"></div><p id="feedback"></p><button type="button" id="next" class="hidden">Question suivante →</button></div>
+<div id="write" class="hidden"><p id="writeq"></p><input id="typed" type="text" lang="en" placeholder="Écris en anglais" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done"><button type="button" id="checkBtn">Vérifier</button><p id="writefb"></p><button type="button" id="nextw" class="hidden">Suivant →</button></div>
+<p class="tabs"><button type="button" class="alt" data-mode="learn">📖 Découvrir</button><button type="button" class="alt" data-mode="quiz">🎯 Quiz</button><button type="button" class="alt" data-mode="write">✍️ Écrire</button></p></section>
+<section class="panel"><h2>Les verbes à conjuguer ✨</h2><select id="verb"><option value="be">TO BE – être</option><option value="have">TO HAVE – avoir</option><option value="do">TO DO – faire</option></select><p id="vq"></p><div id="va" class="answers"></div><p id="vf"></p><button type="button" class="alt" id="verbNext">Nouvelle question</button></section>
 <section class="panel"><h2>Défi : présente-toi ! 🗣️</h2><p class="small">Complète avec tes informations.</p><div id="intro"></div></section>
-<section class="panel"><h2>Mini-contrôle blanc 🏅</h2><button onclick="mock()">Afficher les questions et réponses</button><div id="mock"></div></section>
-<section class="panel"><h2>Ta progression</h2><p id="progress" class="small"></p><button class="alt" onclick="reset()">Réinitialiser la progression</button></section>
+<section class="panel"><h2>Mini-contrôle blanc 🏅</h2><button type="button" id="mockBtn">Afficher les questions et réponses</button><div id="mock"></div></section>
+<section class="panel"><h2>Ta progression</h2><p id="progress" class="small"></p><button type="button" class="alt" id="resetBtn">Réinitialiser la progression</button></section>
 <p class="small">La progression est enregistrée sur cet appareil.</p></main>
 <script>
 window.addEventListener('error',function(e){console.error('English Quest error:',e.message,e.filename,e.lineno)});
+/* Contenu : uniquement ce qui est surligné en jaune dans les leçons 2 à 12 (CE2). */
 const L=[
-["👋 Se présenter et être poli",[["My name is …","Je m’appelle …"],["I am … years old","J’ai … ans"],["My hobby is …","Mon loisir / ma passion est …"],["I live in France","J’habite en France"],["I am from France","Je viens de France"],["I speak French","Je parle français"],["I speak English","Je parle anglais"],["My favorite animal is …","Mon animal préféré est …"],["My favorite color is …","Ma couleur préférée est …"],["My favorite food is …","Mon plat préféré est …"],["Hello","Bonjour / Salut"],["Good morning","Bonjour (le matin)"],["Good afternoon","Bonjour (l’après-midi)"],["Good evening","Bonsoir"],["Goodbye","Au revoir"],["Bye bye","Au revoir"],["Thank you","Merci"],["Please","S’il te plaît"]]],
-["🧩 TO BE – être",[["I am","Je suis"],["You are","Tu es / Vous êtes"],["He is","Il est"],["She is","Elle est"],["It is","C’est / Il ou elle est"],["We are","Nous sommes"],["You are","Vous êtes"],["They are","Ils / Elles sont"]]],
+["👋 Se présenter et être poli",[["My name is …","Je m’appelle …"],["I am … years old","J’ai … ans"],["My hobby is …","Mon loisir / ma passion est …"],["I live in France","J’habite en France"],["I am from France","Je viens de France"],["I speak French","Je parle français"],["I speak English","Je parle anglais"],["My favorite animal is …","Mon animal préféré est …"],["My favorite color is …","Ma couleur préférée est …"],["My favorite food is …","Mon plat préféré est …"],["Hello","Bonjour / Salut"],["Goodbye","Au revoir"],["Bye bye","Au revoir (salut)"],["Thank you","Merci"],["Please","S’il te plaît"]]],
+["🧩 TO BE – être",[["I am","Je suis"],["You are","Tu es"],["He is","Il est"],["She is","Elle est"],["It is","C’est / Il ou elle est"],["We are","Nous sommes"],["You are","Vous êtes"],["They are","Ils / Elles sont"]]],
 ["🗓️ Jours de la semaine",[["Monday","Lundi"],["Tuesday","Mardi"],["Wednesday","Mercredi"],["Thursday","Jeudi"],["Friday","Vendredi"],["Saturday","Samedi"],["Sunday","Dimanche"]]],
 ["🎨 Couleurs et nuances",[["Blue","Bleu"],["Red","Rouge"],["Yellow","Jaune"],["Green","Vert"],["Pink","Rose"],["Purple","Violet"],["Orange","Orange"],["Grey","Gris"],["Brown","Marron"],["Black","Noir"],["White","Blanc"],["Silver","Argent"],["Gold","Or"],["Light colours","Couleurs claires"],["Dark colours","Couleurs foncées"]]],
-["🎃 Halloween",[["Bat","Une chauve-souris"],["Spider","Une araignée"],["Sweets / candy","Des bonbons"],["Moon","La lune"],["Frog","Une grenouille"]]],
+["🎃 Halloween",[["Bat","Une chauve-souris"],["Spider","Une araignée"],["Sweets / candy","Des bonbons"],["Moon","La lune"]]],
 ["🌱 Saisons",[["Spring","Printemps"],["Summer","Été"],["Autumn","Automne"],["Winter","Hiver"]]],
 ["📅 Mois",[["January","Janvier"],["February","Février"],["March","Mars"],["April","Avril"],["May","Mai"],["June","Juin"],["July","Juillet"],["August","Août"],["September","Septembre"],["October","Octobre"],["November","Novembre"],["December","Décembre"]]],
 ["🔢 Nombres et ordinaux",[["One","Un"],["Two","Deux"],["Three","Trois"],["Four","Quatre"],["Five","Cinq"],["Six","Six"],["Seven","Sept"],["Eight","Huit"],["Nine","Neuf"],["Ten","Dix"],["Eleven","Onze"],["Twelve","Douze"],["Thirteen","Treize"],["Fourteen","Quatorze"],["Fifteen","Quinze"],["Sixteen","Seize"],["Seventeen","Dix-sept"],["Eighteen","Dix-huit"],["Nineteen","Dix-neuf"],["Twenty","Vingt"],["1st – first","1er – premier"],["2nd – second","2e – deuxième"],["3rd – third","3e – troisième"],["4th – fourth","4e – quatrième"]]],
 ["👂 Les cinq sens",[["To hear","Entendre"],["I can hear the music","Je peux entendre la musique"],["To feel","Toucher / ressentir"],["I can feel the rain","Je peux sentir la pluie"],["To taste","Goûter"],["I can taste the chocolate","Je peux goûter le chocolat"],["To see","Voir"],["I can see the church","Je peux voir l’église"],["To smell","Sentir (une odeur)"],["I can smell the perfume","Je peux sentir le parfum"],["Eyes","Les yeux"],["Ears","Les oreilles"],["Tongue","La langue"],["Nose","Le nez"],["Hand","La main"],["Skin","La peau"]]],
-["🧰 TO HAVE – avoir",[["I have","J’ai"],["You have","Tu as / Vous avez"],["He has","Il a"],["She has","Elle a"],["It has","Il / elle a"],["We have","Nous avons"],["You have","Vous avez"],["They have","Ils / Elles ont"]]],
-["🦉 TO DO – faire",[["I do","Je fais"],["You do","Tu fais / Vous faites"],["He does","Il fait"],["She does","Elle fait"],["It does","Il / elle fait"],["We do","Nous faisons"],["You do","Vous faites"],["They do","Ils / Elles font"]]],
+["🧰 TO HAVE – avoir",[["I have","J’ai"],["You have","Tu as"],["We have","Nous avons"],["You have","Vous avez"],["They have","Ils / Elles ont"]]],
+["🦉 TO DO – faire",[["I do","Je fais"],["You do","Tu fais"],["We do","Nous faisons"],["You do","Vous faites"],["They do","Ils / Elles font"]]],
 ["🦃 Thanksgiving – verbes",[["To remember","Se souvenir"],["To thank","Remercier"],["To give","Donner"],["To pray","Prier"],["To live","Vivre"],["To love","Aimer"],["To be thankful / grateful","Être reconnaissant"]]],
 ["🕊️ Thanksgiving – vocabulaire",[["Peace","La paix"],["War","La guerre"],["Church","L’église"],["God","Dieu"],["Life","La vie"],["Love","L’amour"],["Joy","La joie"],["Harvest","La récolte"],["Family","La famille"],["Feast","Le festin"],["Turkey","La dinde"]]],
-["🌦️ Météo",[["The sun","Le soleil"],["Sunny","Ensoleillé"],["The rain","La pluie"],["Rainy","Pluvieux"],["The snow","La neige"],["Snowy","Neigeux"],["A cloud","Un nuage"],["Cloudy","Nuageux"],["The wind","Le vent"],["Windy","Venteux"],["A storm","Une tempête"],["Stormy","Orageux"],["Thunder","Le tonnerre"],["Lightning","L’éclair / la foudre"],["Hot","Chaud"],["Cold","Froid"]]],
-["🧭 Directions",[["To turn left","Tourner à gauche"],["To turn right","Tourner à droite"],["To go up","Monter"],["To go down","Descendre"],["Next to","À côté de"],["Opposite","En face de"],["In between","Entre"],["In front of","Devant"],["Behind","Derrière"]]],
-["🎄 Noël",[["A star","Une étoile"],["A Christmas tree","Un sapin de Noël"],["A church","Une église"],["A snowman","Un bonhomme de neige"],["A present / a gift","Un cadeau"],["Santa Claus","Le Père Noël"],["Lights","Des lumières"]]],
+["🌦️ Météo",[["The weather report","Le bulletin météo"],["The sun","Le soleil"],["Sunny","Ensoleillé"],["The rain","La pluie"],["Rainy","Pluvieux"],["The snow","La neige"],["Snowy","Neigeux"],["A cloud","Un nuage"],["Cloudy","Nuageux"],["The wind","Le vent"],["Windy","Venteux"],["A storm","Une tempête"],["Stormy","Orageux"],["Thunder","Le tonnerre"],["Lightning","L’éclair / la foudre"]]],
+["🧭 Directions",[["To turn left","Tourner à gauche"],["To turn right","Tourner à droite"],["To go straight on","Aller tout droit"],["To go up","Monter"],["To go down","Descendre"],["Next to","À côté de"],["Opposite","En face de"],["In between","Entre"],["In front of","Devant"],["Behind","Derrière"]]],
+["🎄 Noël",[["A star","Une étoile"],["A Christmas tree","Un sapin de Noël"],["A church","Une église"],["A snowman","Un bonhomme de neige"],["A present","Un cadeau"],["Santa","Le Père Noël"],["Lights","Des lumières"]]],
 ["🧥 Vêtements d’hiver",[["A sweater / pullover","Un pull"],["Socks","Des chaussettes"],["Gloves","Des gants"],["A coat","Un manteau"],["A jacket","Une veste"],["Boots","Des bottes"],["Shoes","Des chaussures"],["Trousers","Un pantalon"],["A scarf","Une écharpe"],["A hat","Un chapeau"]]],
-["🎁 TO COME et TO MAKE",[["To come","Venir"],["To make","Faire"]]]
+["🎁 TO COME et TO MAKE",[["To come","Venir"],["To make","Faire (fabriquer)"]]]
 ];
+
+/* ---------- Sauvegarde ---------- */
 function readStore(k,fallback){try{const v=localStorage.getItem(k);return v===null?fallback:JSON.parse(v)}catch(e){return fallback}}
-let li=0,ci=0,show=true,q=null,locked=false,known=new Set(readStore('eqk',[])),stars=Number(readStore('eqs',0))||0;
-const $=x=>document.getElementById(x),cur=()=>L[li][1][ci];
-function save(){try{localStorage.setItem('eqk',JSON.stringify([...known]));localStorage.setItem('eqs',JSON.stringify(stars))}catch(e){console.warn('Progression non enregistrée sur cet appareil',e)}stats()}
-function stats(){$('stars').textContent=stars;$('known').textContent=known.size;$('progress').textContent=known.size+' cartes travaillées sur '+L.reduce((n,x)=>n+x[1].length,0)}
-function missions(){$('missions').innerHTML='';L.forEach((l,i)=>{let b=document.createElement('button');b.className='mission';b.innerHTML=l[0]+'<br><small>'+l[1].filter(w=>known.has(i+':'+w[0])).length+'/'+l[1].length+'</small>';b.onclick=()=>{li=i;ci=0;mode('learn');draw()};$('missions').append(b)})}
-function draw(){$('title').textContent=L[li][0];$('word').textContent=cur()[0];$('translation').textContent=cur()[1];$('translation').classList.toggle('hidden',!show);$('counter').textContent='Carte '+(ci+1)+' sur '+L[li][1].length;$('bar').style.width=(L[li][1].filter(w=>known.has(li+':'+w[0])).length/L[li][1].length*100)+'%';missions()}
-function say(t){if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){alert('Audio non disponible sur cet appareil');return}window.speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=$('accent').value;u.rate=.85;window.speechSynthesis.speak(u)}
-function toggle(){show=!show;draw()}function move(d){ci=Math.max(0,Math.min(L[li][1].length-1,ci+d));show=true;draw()}function mark(){const key=li+':'+cur()[0];if(!known.has(key)){known.add(key);stars++;save()}if(ci<L[li][1].length-1)ci++;draw()}
-function mode(m){['learn','quiz','write'].forEach(x=>$(x).classList.toggle('hidden',x!==m));if(m==='quiz')newQuiz();if(m==='write')newWrite()}
-function pickCard(){const cards=L[li][1];if(cards.length<2)return cards[0];let next=cards[Math.floor(Math.random()*cards.length)];if(q&&cards.length>1){let tries=0;while(next===q&&tries++<8)next=cards[Math.floor(Math.random()*cards.length)]}ci=cards.indexOf(next);draw();return next}
-function newQuiz(){locked=false;$('feedback').textContent='';$('next').classList.add('hidden');$('answers').replaceChildren();q=pickCard();let rev=Math.random()>.5,right=rev?q[0]:q[1];$('question').textContent=rev?'Comment dit-on « '+q[1]+' » en anglais ?':'Que signifie « '+q[0]+' » ?';let pool=L[li][1].filter(x=>x!==q).sort(()=>Math.random()-.5).slice(0,3).map(x=>rev?x[0]:x[1]);[right,...pool].sort(()=>Math.random()-.5).forEach(o=>{let b=document.createElement('button');b.type='button';b.textContent=o;b.onclick=()=>{if(locked)return;locked=true;[...$('answers').children].forEach(x=>{x.disabled=true;if(x.textContent===right)x.classList.add('good')});if(o===right){$('feedback').textContent='Bravo ! +1 étoile';const key=li+':'+q[0];if(!known.has(key)){stars++;known.add(key)}save()}else{$('feedback').textContent='Bonne réponse : '+right;b.classList.add('bad')}$('next').classList.remove('hidden');missions()};$('answers').append(b)})}
-function newWrite(){q=pickCard();$('writeq').textContent='Traduis en anglais : « '+q[1]+' »';$('typed').value='';$('writefb').textContent='';$('nextw').classList.add('hidden')}
-function checkWrite(){const expected=q[0].toLowerCase().replace(/[.!?]/g,'').trim(),answer=$('typed').value.toLowerCase().replace(/[.!?]/g,'').trim();if(answer===expected){const key=li+':'+q[0];$('writefb').textContent='Parfait !'+(known.has(key)?'':' +2 étoiles');if(!known.has(key)){stars+=2;known.add(key);save()}}else $('writefb').textContent='Réponse attendue : '+q[0];$('nextw').classList.remove('hidden');missions()}
-const pron=['I','You','He','She','It','We','You','They'],forms={be:['am','are','is','is','is','are','are','are'],have:['have','have','has','has','has','have','have','have'],do:['do','do','does','does','does','do','do','do']};
-function verbQ(){let v=$('verb').value,i=Math.floor(Math.random()*8),r=forms[v][i];$('vq').textContent='Complète : '+pron[i]+' ___';$('vf').textContent='';$('va').replaceChildren();let opts=[r,...[...new Set(forms[v])].filter(x=>x!==r)];while(opts.length<4)opts.push(['am','are','is','have','has','do','does'].find(x=>!opts.includes(x)));opts.sort(()=>Math.random()-.5).forEach(o=>{let b=document.createElement('button');b.type='button';b.textContent=o;b.onclick=()=>{[...$('va').children].forEach(x=>x.disabled=true);if(o===r){b.classList.add('good');$('vf').textContent='Bravo ! +1 étoile';stars++;save()}else{b.classList.add('bad');$('vf').textContent='La bonne forme est : '+r}};$('va').append(b)})}
-$('verb').onchange=verbQ;
-$('intro').innerHTML=['My name is …','I am … years old','My hobby is …','I live in France / I am from France','I speak French (& English)','My favorite animal / color / food is …'].map(x=>'<p><b>'+x+'</b><br><input placeholder="Écris ta réponse"></p>').join('');
-function mock(){$('mock').innerHTML='<p>1. Couleurs : blue, red, yellow, green, pink, purple, orange, grey, brown, black, white, silver, gold.</p><p>2. Saisons : spring, summer, autumn, winter.</p><p>3. Mois : January à December.</p><p>4. Nombres : one à twenty.</p><p>5. Sens : to hear, to feel, to taste, to see, to smell.</p><p>6. Vêtements d’hiver : a sweater, socks, gloves, a coat, boots, shoes, trousers, a scarf, a hat.</p>'}
-function reset(){if(confirm('Effacer la progression enregistrée sur cet appareil ?')){known.clear();stars=0;save();draw();missions()}}
-draw();stats();verbQ();
+const keyOf=c=>c[0]+'|'+c[1];
+let known=new Set();
+(function loadKnown(){
+  const raw=readStore('eqk2',null);
+  if(Array.isArray(raw)){known=new Set(raw);return}
+  /* reprise de l'ancienne sauvegarde (format "numéro de mission:mot") */
+  const old=readStore('eqk',[]);
+  if(Array.isArray(old))old.forEach(k=>{const m=/^(\d+):(.*)$/.exec(k);if(!m)return;const l=L[+m[1]];if(l)l[1].forEach(c=>{if(c[0]===m[2])known.add(keyOf(c))})});
+})();
+let stars=Number(readStore('eqs',0))||0;
+function save(){try{localStorage.setItem('eqk2',JSON.stringify([...known]));localStorage.setItem('eqs',JSON.stringify(stars))}catch(e){console.warn('Progression non enregistrée sur cet appareil',e)}stats()}
+const ALL=L.flatMap(l=>l[1]);
+function knownCount(cards){return cards.filter(c=>known.has(keyOf(c))).length}
+function stats(){$('stars').textContent=stars;const k=knownCount(ALL);$('known').textContent=k;$('progress').textContent=k+' cartes travaillées sur '+ALL.length+' · '+stars+' étoiles'}
+
+/* ---------- Outils ---------- */
+const $=x=>document.getElementById(x);
+let li=0,ci=0,show=true,q=null,locked=false,wq=null,wdone=false,curMode='learn';
+const cur=()=>L[li][1][ci];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function award(card,n){const k=keyOf(card);if(known.has(k))return 0;known.add(k);stars+=n;save();return n}
+
+/* ---------- Audio ---------- */
+let voices=[];
+function loadVoices(){try{voices=window.speechSynthesis?speechSynthesis.getVoices():[]}catch(e){voices=[]}}
+if('speechSynthesis' in window){loadVoices();try{speechSynthesis.addEventListener('voiceschanged',loadVoices)}catch(e){speechSynthesis.onvoiceschanged=loadVoices}}
+function spoken(t){return t.replace(/\b\d+(st|nd|rd|th)\s*–\s*/g,'').replace(/…/g,' ').replace(/\s*\/\s*/g,', ').replace(/\s+/g,' ').trim()}
+function say(t){
+  if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){alert('Audio non disponible sur cet appareil');return}
+  const lang=$('accent').value,s=window.speechSynthesis;
+  if(s.speaking||s.pending)s.cancel();
+  const u=new SpeechSynthesisUtterance(spoken(t));u.lang=lang;u.rate=.85;
+  if(!voices.length)loadVoices();
+  const norm=v=>(v.lang||'').replace('_','-').toLowerCase();
+  const v=voices.find(v=>norm(v)===lang.toLowerCase())||voices.find(v=>norm(v).startsWith('en'));
+  if(v)u.voice=v;
+  s.speak(u);
+}
+
+/* ---------- Missions et cartes ---------- */
+function missions(){const box=$('missions');box.replaceChildren();L.forEach((l,i)=>{const b=document.createElement('button');b.type='button';b.className='mission'+(i===li?' active':'');b.innerHTML=l[0]+'<br><small>'+knownCount(l[1])+'/'+l[1].length+'</small>';b.addEventListener('click',()=>{li=i;ci=0;show=true;q=null;wq=null;mode('learn');document.querySelector('#title').scrollIntoView({behavior:'smooth',block:'start'})});box.append(b)})}
+function draw(){const c=cur();$('title').textContent=L[li][0];$('word').textContent=c[0];$('translation').textContent=c[1];$('translation').classList.toggle('hidden',!show);$('counter').textContent='Carte '+(ci+1)+' sur '+L[li][1].length+(known.has(keyOf(c))?' · ✓ travaillée':'');$('bar').style.width=(knownCount(L[li][1])/L[li][1].length*100)+'%';missions();stats()}
+function toggle(){show=!show;draw()}
+function move(d){ci=Math.max(0,Math.min(L[li][1].length-1,ci+d));show=true;draw()}
+function mark(){award(cur(),1);if(ci<L[li][1].length-1){ci++;show=true}draw()}
+function mode(m){curMode=m;['learn','quiz','write'].forEach(x=>$(x).classList.toggle('hidden',x!==m));document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));if(m==='quiz')newQuiz();else if(m==='write')newWrite();else draw()}
+function pickCard(prev){const cards=L[li][1];let next=cards[Math.floor(Math.random()*cards.length)];let tries=0;while(prev&&cards.length>1&&keyOf(next)===keyOf(prev)&&tries++<10)next=cards[Math.floor(Math.random()*cards.length)];ci=cards.indexOf(next);show=true;draw();return next}
+
+/* ---------- Quiz ---------- */
+function newQuiz(){
+  locked=false;$('feedback').textContent='';$('next').classList.add('hidden');$('answers').replaceChildren();
+  q=pickCard(q);const rev=Math.random()>.5,right=rev?q[0]:q[1];
+  $('question').textContent=rev?'Comment dit-on « '+q[1]+' » en anglais ?':'Que signifie « '+q[0]+' » ?';
+  const val=x=>rev?x[0]:x[1],ok=x=>x[0]!==q[0]&&x[1]!==q[1];
+  const seen=new Set([right]),opts=[right];
+  const add=list=>{for(const x of shuffle(list)){if(opts.length>=4)break;const t=val(x);if(ok(x)&&!seen.has(t)){seen.add(t);opts.push(t)}}};
+  add(L[li][1]);if(opts.length<4)add(ALL);
+  shuffle(opts).forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o;b.addEventListener('click',()=>{
+    if(locked)return;locked=true;
+    [...$('answers').children].forEach(x=>{x.disabled=true;if(x.textContent===right)x.classList.add('good')});
+    if(o===right){const n=award(q,1);$('feedback').textContent=n?'Bravo ! +1 étoile ⭐':'Bravo ! Bonne réponse.'}
+    else{b.classList.add('bad');$('feedback').textContent='Bonne réponse : '+right}
+    $('next').classList.remove('hidden');draw()});$('answers').append(b)});
+}
+
+/* ---------- Écriture ---------- */
+function norm(s){return s.toLowerCase().replace(/[’‘`´]/g,"'").replace(/colour/g,'color').replace(/\.\.\./g,'…').replace(/[.!?,;:]/g,' ').replace(/\s+/g,' ').trim()}
+function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+function variants(en){
+  const parts=en.split(/\s+[\/–]\s+/).map(p=>p.trim()).filter(Boolean),out=[en];
+  if(parts.length>1){const first=parts[0].split(' ');parts.forEach(p=>{out.push(p);const w=p.split(' ');if(w.length<first.length)out.push(first.slice(0,first.length-w.length).concat(w).join(' '))})}
+  return out;
+}
+function matches(answer,en){
+  const a=norm(answer);
+  return variants(en).some(v=>{const n=norm(v);if(n.includes('…')){const re=new RegExp('^'+n.split('…').map(p=>esc(p.trim())).join('.*')+'$');return re.test(a)||a===n.replace(/…/g,'').replace(/\s+/g,' ').trim()}return a===n});
+}
+function newWrite(){wq=pickCard(wq);wdone=false;$('writeq').textContent='Traduis en anglais : « '+wq[1]+' »';$('typed').value='';$('writefb').textContent='';$('nextw').classList.add('hidden');$('checkBtn').disabled=false}
+function checkWrite(){
+  if(!wq||wdone)return;const ans=$('typed').value;if(!ans.trim()){$('writefb').textContent='Écris ta réponse d’abord 🙂';return}
+  const same=L[li][1].filter(c=>c[1]===wq[1]);
+  if(same.some(c=>matches(ans,c[0]))){const n=award(wq,2);$('writefb').textContent='Parfait ! '+(n?'+2 étoiles ⭐⭐':'Bien joué !')}
+  else $('writefb').textContent='Réponse attendue : '+wq[0];
+  wdone=true;$('checkBtn').disabled=true;$('nextw').classList.remove('hidden');draw();
+}
+
+/* ---------- Conjugaison (formes surlignées uniquement) ---------- */
+const conj={be:[['I','am'],['You','are'],['He','is'],['She','is'],['It','is'],['We','are'],['You','are'],['They','are']],have:[['I','have'],['You','have'],['We','have'],['You','have'],['They','have']],do:[['I','do'],['You','do'],['We','do'],['You','do'],['They','do']]};
+const allForms=['am','are','is','have','do'];let lastV=-1;
+function verbQ(){
+  const v=$('verb').value,list=conj[v];let i;do{i=Math.floor(Math.random()*list.length)}while(list.length>1&&i===lastV);lastV=i;
+  const [p,r]=list[i];$('vq').textContent='Complète : '+p+' ___';$('vf').textContent='';$('va').replaceChildren();
+  const sameVerb=[...new Set(list.map(x=>x[1]))].filter(x=>x!==r);
+  const opts=[r,...sameVerb,...shuffle(allForms.filter(x=>x!==r&&!sameVerb.includes(x)))].slice(0,4);
+  shuffle(opts).forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o;b.addEventListener('click',()=>{
+    [...$('va').children].forEach(x=>{x.disabled=true;if(x.textContent===r)x.classList.add('good')});
+    if(o===r){$('vf').textContent='Bravo ! '+p+' '+r+' · +1 étoile ⭐';stars++;save()}else{b.classList.add('bad');$('vf').textContent='La bonne forme est : '+p+' '+r}});$('va').append(b)});
+}
+
+/* ---------- Autres sections ---------- */
+$('intro').innerHTML=['My name is …','I am … years old','My hobby is …','I live in France / I am from France','I speak French (& English)','My favorite animal / color / food is …'].map(x=>'<p><b>'+x+'</b><br><input type="text" lang="en" placeholder="Écris ta réponse" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"></p>').join('');
+function mock(){const box=$('mock');if(box.childElementCount){box.replaceChildren();$('mockBtn').textContent='Afficher les questions et réponses';return}
+  L.forEach((l,i)=>{const p=document.createElement('p');p.innerHTML='<b>'+(i+1)+'. '+l[0]+'</b><br>';p.append(l[1].map(c=>c[0]+' = '+c[1]).join(' · '));box.append(p)});$('mockBtn').textContent='Masquer'}
+function reset(){if(confirm('Effacer la progression enregistrée sur cet appareil ?')){known.clear();stars=0;save();draw()}}
+
+/* ---------- Branchements ---------- */
+$('testAudio').addEventListener('click',()=>say('Hello Louis!'));
+$('listen').addEventListener('click',()=>say(cur()[0]));
+$('quizListen').addEventListener('click',()=>{if(q)say(q[0])});
+$('card').addEventListener('click',toggle);
+$('toggleBtn').addEventListener('click',toggle);
+$('markBtn').addEventListener('click',mark);
+$('prev').addEventListener('click',()=>move(-1));
+$('next1').addEventListener('click',()=>move(1));
+$('next').addEventListener('click',newQuiz);
+$('checkBtn').addEventListener('click',checkWrite);
+$('nextw').addEventListener('click',newWrite);
+$('typed').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();wdone?newWrite():checkWrite()}});
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>mode(b.dataset.mode)));
+$('verb').addEventListener('change',()=>{lastV=-1;verbQ()});
+$('verbNext').addEventListener('click',verbQ);
+$('mockBtn').addEventListener('click',mock);
+$('resetBtn').addEventListener('click',reset);
+mode('learn');verbQ();
 </script></body></html>
